@@ -21,6 +21,7 @@
 </template>
 
 <script>
+import logoTerraquiz from "@/assets/logo_terraquiz.svg";
 
 import FooterComponent from "@/components/FooterComponent.vue";
 import QuizAreaCTF from "@/components/QuizComponents/QuizAreaCTF.vue";
@@ -33,7 +34,7 @@ export default {
   name: "QuizView",
   data(){
     return{
-      LogoSmall: require("@/assets/logo_terraquiz.svg"),
+      LogoSmall: logoTerraquiz,
       vue:0,
       quiz_cat:1,
       quiz_id:1,
@@ -64,7 +65,7 @@ export default {
       return Math.round(good_answers/score.length*100);
     },
     updateProgress(user_id, quiz_id, progress_value){
-      axios.post(`${process.env.VUE_APP_SERVER_API_URL}/quiz/progress/${quiz_id}/${user_id}`, {
+      axios.post(`${import.meta.env.VUE_APP_SERVER_API_URL}/quiz/progress/${quiz_id}/${user_id}`, {
         progress_value: progress_value
       })
     },
@@ -75,7 +76,7 @@ export default {
       let user_id = this.session.user_id;
       let quiz_id = this.quiz_id;
       // if progress is better than current progress, update it
-      axios.get(`${process.env.VUE_APP_SERVER_API_URL}/quiz/progress/${quiz_id}/${user_id}`).then((response) => {
+      axios.get(`${import.meta.env.VUE_APP_SERVER_API_URL}/quiz/progress/${quiz_id}/${user_id}`).then((response) => {
         if (response.data.progress_value < this.percentage(this.score)){
           this.updateProgress(user_id, quiz_id, this.percentage(this.score));
         }
@@ -90,7 +91,7 @@ export default {
       this.quiz_cat = parseInt(this.$route.query.cat);
       this.quiz_id = parseInt(this.$route.query.quiz);
 
-      axios.get(`${process.env.VUE_APP_SERVER_API_URL}/quiz/${this.quiz_id}`).then((response) => {
+      axios.get(`${import.meta.env.VUE_APP_SERVER_API_URL}/quiz/${this.quiz_id}`).then((response) => {
         this.quiz_name = response.data.quiz_name;
         this.quiz_image = '/assets/quiz_images/' + response.data.quiz_image + '.png';
       });

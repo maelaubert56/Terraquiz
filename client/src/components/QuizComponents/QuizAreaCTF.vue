@@ -4,7 +4,7 @@
 
     <div class="QuizQuestion">
       <div class="question">
-        <img :src="require(`@/assets/quiz/flags/${image}.svg`)" alt="flag"/>
+        <img :src="flagImage(image)" alt="flag"/>
       </div>
       <div class="question_answers">
         <button class="answer" :class="answers[0]" @click="checkAnswer(answers[0])" :id="answers[0]">
@@ -49,6 +49,11 @@
 <script>
 import axios from 'axios';
 
+const flagImages = import.meta.glob('/src/assets/quiz/flags/*.svg', {
+  eager: true, import: 'default', query: '?url',
+});
+const flagImage = (name) => flagImages[`/src/assets/quiz/flags/${name}.svg`];
+
 export default {
   name: "QuizAreaCTF",
   data(){
@@ -77,6 +82,7 @@ export default {
     this.score = new Array(this.vueNb).fill(-1);
   },
   methods: {
+    flagImage,
     checkAnswer(answer) {
       if (!this.answered) {
         this.answered = true;
@@ -102,7 +108,7 @@ export default {
     },
     setupQuiz() {
       let cat_id = this.$route.query.cat;
-      axios.get(`${process.env.VUE_APP_SERVER_API_URL}/quiz/questions/${cat_id}/${this.quiz_id}`)
+      axios.get(`${import.meta.env.VUE_APP_SERVER_API_URL}/quiz/questions/${cat_id}/${this.quiz_id}`)
           .then((response) => {
             if(response.data.length === 0){
               this.$router.push({name: 'menu'})
@@ -125,7 +131,7 @@ export default {
               })
               images.forEach((image) => {
                 let img = new Image();
-                img.src = require(`@/assets/quiz/flags/${image}.svg`);
+                img.src = flagImage(image);
               })
               // wait for the dom to be loaded
               this.$nextTick(() => {

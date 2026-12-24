@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "serve": "vue-cli-service serve",
-    "build": "npm run lint && vue-cli-service build",
+    "serve": "vite",
+    "build": "npm run lint && vite build",
     "lint": "eslint --ext .js,.vue src"
   },
   "dependencies": {
@@ -15,12 +15,10 @@
     "vue-router": "^4.2.5"
   },
   "devDependencies": {
-    "@babel/core": "^7.12.16",
-    "@babel/eslint-parser": "^7.12.16",
-    "@vue/cli-plugin-babel": "~5.0.0",
-    "@vue/cli-service": "~5.0.0",
+    "@vitejs/plugin-vue": "^6.1.2",
     "eslint": "^7.32.0",
-    "eslint-plugin-vue": "^8.0.3"
+    "eslint-plugin-vue": "^8.0.3",
+    "vite": "^8.4.6"
   },
   "eslintConfig": {
     "root": true,
@@ -32,7 +30,8 @@
       "eslint:recommended"
     ],
     "parserOptions": {
-      "parser": "@babel/eslint-parser"
+      "ecmaVersion": 2020,
+      "sourceType": "module"
     },
     "rules": {
       "no-unused-vars": "off"
@@ -43,12 +42,5 @@
     "last 2 versions",
     "not dead",
     "not ie 11"
-  ],
-  "overrides": {
-    "proxy-addr": "2.0.8",
-    "cross-spawn@^7": "7.1.1",
-    "cross-spawn@^6": "6.0.8",
-    "shell-quote": "1.11.0",
-    "websocket-driver": "0.8.3"
-  }
+  ]
 }

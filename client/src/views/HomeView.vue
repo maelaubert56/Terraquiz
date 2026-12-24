@@ -22,6 +22,11 @@ import HomeForm from "@/components/HomeComponents/HomeForm.vue";
 import FooterComponent from "@/components/FooterComponent.vue";
 import ChooseAvatar from "@/components/HomeComponents/HomeChooseAvatar.vue";
 import axios from "axios";
+
+const homeImages = import.meta.glob(
+  '../assets/{background_desktop.png,background_mobile.png,eye_close.png,edit.svg,eye_open.png,gear.svg,log-out.svg,github.png}',
+  { eager: true, import: 'default', query: '?url' },
+);
 export default {
   name: 'HomeView',
   data() {
@@ -39,24 +44,24 @@ export default {
     FooterComponent
   },
   beforeMount(){
-    let imgsrc = ['background_desktop.png', 'background_mobile.png','eye_close.png','edit.svg','eye_open.png','gear.svg','log-out.svg','github.png']
+    const imageUrls = Object.values(homeImages);
     let loaded = 0;
-    imgsrc.forEach((img)=>{
+    imageUrls.forEach((url)=>{
       let image = new Image();
-      image.src = require(`@/assets/${img}`);
       image.onload = ()=>{
         loaded++;
-        if(loaded === (imgsrc.length)){
+        if(loaded === imageUrls.length){
           this.loading ++;
         }
       }
+      image.src = url;
     })
 
     // use the route users/checkConnection to check if the user is connected
     // if the response is 401, the user is not connected so this.isUserConnected = false
     // if the response is 200, the user is connected so this.isUserConnected = true, then we check if the user is admin in the response
 
-    axios.get(`${process.env.VUE_APP_SERVER_API_URL}/users/checkConnection`, { withCredentials: true })
+    axios.get(`${import.meta.env.VUE_APP_SERVER_API_URL}/users/checkConnection`, { withCredentials: true })
       .then((response) => {
         if (response.status === 200) {
           // change localstorage

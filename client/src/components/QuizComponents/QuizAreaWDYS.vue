@@ -103,7 +103,7 @@ export default {
     },
     setupQuiz() {
       let cat_id = this.$route.query.cat;
-      axios.get(`${process.env.VUE_APP_SERVER_API_URL}/quiz/questions/${cat_id}/${this.quiz_id}`)
+      axios.get(`${import.meta.env.VUE_APP_SERVER_API_URL}/quiz/questions/${cat_id}/${this.quiz_id}`)
           .then((response) => {
             if(response.data.length === 0){
               this.$router.push({name: 'menu'})

@@ -21,7 +21,7 @@
               <img :src='"/assets/profile_pictures/3D_avatars_pack/"+user.user_pp+".svg"' alt="profilepicture">
               <p>{{user.user_username}}</p>
               <img class="privilege" :style="user.user_privilege === 0 ? 'opacity:0' : ''"
-                   :src='user.user_privilege === 0 ? "" : user.user_privilege === 1 ? require("@/assets/admin_icon.svg") : require("@/assets/superadmin_icon.svg")' alt="privilege">
+                   :src='user.user_privilege === 0 ? "" : user.user_privilege === 1 ? this.adminIcon : this.superadminIcon' alt="privilege">
             </div>
           </div>
         </div>
@@ -33,7 +33,7 @@
             <p>{{this.selected_user.user_username}}</p>
             <div class="privilege">
               <span>{{this.selected_user.user_privilege === 0 ? "User" : this.selected_user.user_privilege === 1 ? "Admin" : "Super Admin"}}</span>
-              <img  :style="this.selected_user.user_privilege === 0 ? 'display:none' : ''" :src='this.selected_user.user_privilege === 0 ? "" : this.selected_user.user_privilege === 1 ? require("@/assets/admin_icon.svg") : require("@/assets/superadmin_icon.svg")' alt="privilege">
+              <img  :style="this.selected_user.user_privilege === 0 ? 'display:none' : ''" :src='this.selected_user.user_privilege === 0 ? "" : this.selected_user.user_privilege === 1 ? this.adminIcon : this.superadminIcon' alt="privilege">
             </div>
           </span>
           <div class="user_manage_actions_buttons" v-if="this.selected_user !== null">
@@ -47,6 +47,8 @@
 </template>
 
 <script>
+import adminIcon from "@/assets/admin_icon.svg";
+import superadminIcon from "@/assets/superadmin_icon.svg";
 
 import axios from 'axios';
 export default {
@@ -57,6 +59,8 @@ export default {
         nb_registered:0,
         nb_quizzes_answered:0,
       },
+      adminIcon,
+      superadminIcon,
       users: [],
       selected_user:null,
       session: null,
@@ -64,7 +68,7 @@ export default {
     };
   },
   beforeMount() {
-    axios.get(`${process.env.VUE_APP_SERVER_API_URL}/users/checkConnection`, { withCredentials: true })
+    axios.get(`${import.meta.env.VUE_APP_SERVER_API_URL}/users/checkConnection`, { withCredentials: true })
     .then((response) => {
       if (response.status === 200) {
         this.session = response.data;
@@ -73,7 +77,7 @@ export default {
         }
         else{
           // get all the users
-          axios.get(`${process.env.VUE_APP_SERVER_API_URL}/users`)
+          axios.get(`${import.meta.env.VUE_APP_SERVER_API_URL}/users`)
           .then((response) => {
             this.users = response.data;
           })
@@ -82,7 +86,7 @@ export default {
           });
 
           //get the stats
-          axios.get(`${process.env.VUE_APP_SERVER_API_URL}/stats`)
+          axios.get(`${import.meta.env.VUE_APP_SERVER_API_URL}/stats`)
           .then((response) => {
             this.stats = response.data;
           })
@@ -100,7 +104,7 @@ export default {
   methods:{
     search_user(){
       if (this.search === "") {
-        axios.get(`${process.env.VUE_APP_SERVER_API_URL}/users`)
+        axios.get(`${import.meta.env.VUE_APP_SERVER_API_URL}/users`)
         .then((response) => {
           this.users = response.data;
         })
@@ -109,7 +113,7 @@ export default {
         });
       }
       else {
-        axios.get(`${process.env.VUE_APP_SERVER_API_URL}/users/search/${this.search}`)
+        axios.get(`${import.meta.env.VUE_APP_SERVER_API_URL}/users/search/${this.search}`)
             .then((response) => {
               this.users = response.data;
             })
@@ -120,9 +124,9 @@ export default {
     },
     update_privilege(user, privilege){
       if(this.session.user_privilege === 2){
-        axios.post(`${process.env.VUE_APP_SERVER_API_URL}/users/update/privilege/${user.user_id}`, {privilege:privilege})
+        axios.post(`${import.meta.env.VUE_APP_SERVER_API_URL}/users/update/privilege/${user.user_id}`, {privilege:privilege})
         .then((response) => {
-          axios.get(`${process.env.VUE_APP_SERVER_API_URL}/users`)
+          axios.get(`${import.meta.env.VUE_APP_SERVER_API_URL}/users`)
           .then((response) => {
             this.users = response.data;
             // update the selected user
@@ -138,9 +142,9 @@ export default {
     },
     delete_user(user){
       if((this.session.user_privilege === 2 && this.selected_user.user_privilege !== 2) ||  (this.session.user_privilege===1 && this.selected_user.user_privilege === 0)){
-        axios.post(`${process.env.VUE_APP_SERVER_API_URL}/users/delete/${user.user_id}`)
+        axios.post(`${import.meta.env.VUE_APP_SERVER_API_URL}/users/delete/${user.user_id}`)
         .then((response) => {
-          axios.get(`${process.env.VUE_APP_SERVER_API_URL}/users`)
+          axios.get(`${import.meta.env.VUE_APP_SERVER_API_URL}/users`)
           .then((response) => {
             this.users = response.data;
             // update the selected user
@@ -163,7 +167,7 @@ export default {
 #adminpanel{
   width: 100%;
   height: 100vh;
-  //overflow: hidden;
+  /* overflow: hidden; */
   background-color: #48466D;
   display: flex;
   flex-direction: column;

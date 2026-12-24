@@ -8,11 +8,12 @@
         </div>
       </div>
     </div>
-    <img :src="require(`@/assets/categories_images/${image}.png`)" alt="category image" />
+    <img :src="categoryImage(image)" alt="category image" />
   </div>
 </template>
 
 <script>
+import { categoryImage } from "@/assets/category-image";
 export default {
   name: "CategoryCard",
   props: {
@@ -30,6 +31,7 @@ export default {
     this.animateScore();
   },
   methods: {
+    categoryImage,
     easeInOut(t) {
       return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
     },
