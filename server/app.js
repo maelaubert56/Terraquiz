@@ -4,13 +4,7 @@ require('dotenv').config();
 const port = process.env.SERVER_PORT;
 const cors = require('cors');
 const cookieParser = require("cookie-parser")
-const mysql = require('mysql2');
-const db = mysql.createConnection({
-    host: process.env.DB_HOST,
-    user: process.env.DB_USER,
-    password: process.env.DB_PWD,
-    database: process.env.DB_NAME
-});
+const db = require('./db');
 
 
 app.use(cookieParser());
@@ -34,6 +28,27 @@ app.get("/stats", async (req, res) => {
         nb_quizzes_answered: response2[0][0]['COUNT(*)']})
 })
 
-app.listen(port, () => {
-    console.log(`Server is running at port:${port}`);
+async function start() {
+    const attempts = 30;
+
+    for (let attempt = 1; attempt <= attempts; attempt++) {
+        try {
+            await db.promise().query('SELECT 1');
+            app.listen(port, () => {
+                console.log(`Server is running at port:${port}`);
+            });
+            return;
+        } catch (error) {
+            if (attempt === attempts) throw error;
+
+            console.warn(`Waiting for MySQL (${attempt}/${attempts}): ${error.code}`);
+            await new Promise(resolve => setTimeout(resolve, 2000));
+        }
+    }
+}
+
+start().catch(async error => {
+    console.error(`MySQL did not become ready: ${error.code}`);
+    process.exitCode = 1;
+    await db.promise().end();
 });

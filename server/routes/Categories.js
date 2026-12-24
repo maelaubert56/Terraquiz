@@ -1,18 +1,8 @@
 const express = require('express')
 const router = express.Router()
 const bodyParser = require('body-parser');
-const mysql = require('mysql2');
-const connection = mysql.createConnection({
-    host: process.env.DB_HOST,
-    user: process.env.DB_USER,
-    password: process.env.DB_PWD,
-    database: process.env.DB_NAME
-});
+const connection = require('../db');
 
-connection.connect((err) => {
-    if (err) throw err;
-    console.log('Connected to MySQL Server!');
-});
 // Middleware
 router.use(bodyParser.urlencoded({ extended: true }));
 router.use(express.json());

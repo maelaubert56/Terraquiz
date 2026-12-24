@@ -1,21 +1,11 @@
 const express = require("express");
 const router = express.Router();
 const bodyParser = require("body-parser");
-const mysql = require("mysql2");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 require("dotenv").config();
-const db = mysql.createConnection({
-  host: process.env.DB_HOST,
-  user: process.env.DB_USER,
-  password: process.env.DB_PWD,
-  database: process.env.DB_NAME,
-});
+const db = require('../db');
 
-db.connect((err) => {
-  if (err) throw err;
-  console.log("Connected to MySQL Server!");
-});
 // Middleware
 router.use(bodyParser.urlencoded({ extended: true }));
 router.use(express.json());
