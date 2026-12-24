@@ -24,6 +24,7 @@
 </template>
 
 <script>
+import logoTerraquiz from "@/assets/logo_terraquiz.svg";
 
 import CategoryGameCard from "@/components/MenuGameComponents/CategoryGameCard.vue";
 import FooterComponent from "@/components/FooterComponent.vue";
@@ -33,7 +34,7 @@ export default {
   name: "MenuGames",
   data(){
     return{
-      LogoSmall: require("@/assets/logo_terraquiz.svg"),
+      LogoSmall: logoTerraquiz,
       quizzes: [],
       cat_name: ""
     }
@@ -52,11 +53,11 @@ export default {
       let user_id = this.session.user_id;
       let category_id = this.$route.query.cat
 
-      axios.get(`${process.env.VUE_APP_SERVER_API_URL}/quiz/category/${category_id}/${user_id}`).then((response) => {
+      axios.get(`${import.meta.env.VUE_APP_SERVER_API_URL}/quiz/category/${category_id}/${user_id}`).then((response) => {
         this.quizzes = response.data;
       });
 
-      axios.get(`${process.env.VUE_APP_SERVER_API_URL}/categories/name/${category_id}`).then((response) => {
+      axios.get(`${import.meta.env.VUE_APP_SERVER_API_URL}/categories/name/${category_id}`).then((response) => {
         this.cat_name = response.data.category_name;
       });
     }

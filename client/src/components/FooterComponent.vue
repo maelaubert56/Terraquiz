@@ -38,7 +38,7 @@ export default {
     },
     logout() {
       localStorage.removeItem('session');
-      axios.delete(`${process.env.VUE_APP_SERVER_API_URL}/users/logout`, { withCredentials: true });
+      axios.delete(`${import.meta.env.VUE_APP_SERVER_API_URL}/users/logout`, { withCredentials: true });
       if (this.$route.path === '/') {
         window.location.reload();
       } else {

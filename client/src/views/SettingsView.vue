@@ -90,7 +90,7 @@ export default {
         //check if the passwords are the same
         if (this.password === this.passwordConfirm) {
           //reset the password
-          axios.post(`${process.env.VUE_APP_SERVER_API_URL}/users/update/password/${user_id}`, {
+          axios.post(`${import.meta.env.VUE_APP_SERVER_API_URL}/users/update/password/${user_id}`, {
             password: this.password
           }, { withCredentials: true })
               .then((response) => {
@@ -107,7 +107,7 @@ export default {
         //get the user id in the session
         let user_id = this.session.user_id;
         //reset the progress
-        axios.post(`${process.env.VUE_APP_SERVER_API_URL}/quiz/progress/reset/${user_id}`).then((response) => {
+        axios.post(`${import.meta.env.VUE_APP_SERVER_API_URL}/quiz/progress/reset/${user_id}`).then((response) => {
           this.$router.push("/");
         });
       },
@@ -115,7 +115,7 @@ export default {
         //get the user id in the session
         let user_id = this.session.user_id;
         //delete the account
-        axios.post(`${process.env.VUE_APP_SERVER_API_URL}/users/delete/${user_id}`).then((response) => {
+        axios.post(`${import.meta.env.VUE_APP_SERVER_API_URL}/users/delete/${user_id}`).then((response) => {
           localStorage.removeItem("session");
           this.$router.push("/");
         });

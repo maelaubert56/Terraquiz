@@ -39,7 +39,7 @@ export default {
   },
   methods: {
     get_users(){
-      axios.get(`${process.env.VUE_APP_SERVER_API_URL}/users/scoreboard`)
+      axios.get(`${import.meta.env.VUE_APP_SERVER_API_URL}/users/scoreboard`)
       .then((response) => {
         this.users = response.data.filter(user => user.score > 0);
       })
@@ -49,7 +49,7 @@ export default {
     },
   },
   mounted(){
-    axios.get(`${process.env.VUE_APP_SERVER_API_URL}/users/checkConnection`, { withCredentials: true })
+    axios.get(`${import.meta.env.VUE_APP_SERVER_API_URL}/users/checkConnection`, { withCredentials: true })
         .then((response) => {
             if (response.status === 200) {
               this.session = response.data;

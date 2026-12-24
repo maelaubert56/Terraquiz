@@ -43,6 +43,8 @@
 </template>
 
 <script>
+import eyeOpen from "@/assets/eye_open.png";
+import eyeClose from "@/assets/eye_close.png";
 import axios from 'axios';
 
 
@@ -86,16 +88,16 @@ export default {
       // Affichez le mot de passe en clair ou masquez-le
       if (target.previousElementSibling.type === 'password') {
         target.previousElementSibling.type = 'text';
-        target.src = require('@/assets/eye_open.png');
+        target.src = eyeOpen;
       } else {
         target.previousElementSibling.type = 'password';
-        target.src = require('@/assets/eye_close.png');
+        target.src = eyeClose;
       }
     },
     login() {
       let username = this.username_form.toLowerCase();
       let password= this.password_form;
-      axios.post(`${process.env.VUE_APP_SERVER_API_URL}/users/login`, JSON.stringify(
+      axios.post(`${import.meta.env.VUE_APP_SERVER_API_URL}/users/login`, JSON.stringify(
               {
                 username: username,
                 password: password
@@ -132,7 +134,7 @@ export default {
       let password = this.password_form;
       let avatar = this.pp_selected;
       if(avatar){
-        axios.post(`${process.env.VUE_APP_SERVER_API_URL}/users/create`, JSON.stringify(
+        axios.post(`${import.meta.env.VUE_APP_SERVER_API_URL}/users/create`, JSON.stringify(
                 {
                   username: username,
                   password: password,
